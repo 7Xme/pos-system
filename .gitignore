@@ -51,3 +51,4 @@ app.*.map.json
 # Scraped catalogue data (large: ~4 GB of images) + crawler logs
 /data/
 /tools/scraper/sitemap-*.xml
+pos-systemv1.rar

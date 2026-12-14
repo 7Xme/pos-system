@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import '../images/product_image_store.dart';
@@ -79,8 +80,12 @@ class _ProductHoverPreviewState extends State<ProductHoverPreview> {
     var top = _pointer.dy + 20;
     if (left + box > screen.width - margin) left = _pointer.dx - box - 20;
     if (top + box > screen.height - margin) top = _pointer.dy - box - 20;
-    left = left.clamp(margin, math.max(margin, screen.width - box - margin));
-    top = top.clamp(margin, math.max(margin, screen.height - box - margin));
+    left = left
+        .clamp(margin, math.max(margin, screen.width - box - margin))
+        .toDouble();
+    top = top
+        .clamp(margin, math.max(margin, screen.height - box - margin))
+        .toDouble();
 
     _entry = OverlayEntry(
       builder: (_) => Positioned(
